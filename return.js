@@ -12,7 +12,8 @@
     Uint8Array.from(atob(b), c => c.charCodeAt(0)));
   if (!vault || /[\x00-\x1f]/.test(vault)) return;
   const back = document.getElementById("back");
-  back.href = "obsidian://gsync-auth?" + new URLSearchParams({vault, code, state});
+  back.href = "obsidian://gsync-auth?vault=" + encodeURIComponent(vault)
+    + "&code=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state);
   back.hidden = false;
   document.getElementById("status").textContent = "请点击下方链接，在发起授权的设备上完成连接。";
 })();
